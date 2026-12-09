@@ -1,0 +1,18 @@
+{
+  "name": "sudev-tasarim",
+  "version": "0.1.0",
+  "description": "Sunumları, web sitelerini ve ekran görüntülerini SÜDEV tasarım diline çevirir: milimetrik ızgara, sert gölgeli kartlar, sticker'lar ve içerikten türetilmiş HyperFrames uyumlu GSAP mikro animasyonları.",
+  "author": {
+    "name": "ProsukARGE — Selçuk Üniversitesi Bilgisayar Mühendisliği"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "sudev",
+    "tasarim",
+    "sunum",
+    "gsap",
+    "hyperframes",
+    "design-system"
+  ],
+  "icon": ".claude-plugin/icon.png"
+}

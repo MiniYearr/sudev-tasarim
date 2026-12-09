@@ -1,0 +1,9 @@
+# İzin listesi: yalnız plugin dosyaları yayınlanır.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/.claude-plugin/
+!/sudev-tasarim/
+node_modules/
+.hf/

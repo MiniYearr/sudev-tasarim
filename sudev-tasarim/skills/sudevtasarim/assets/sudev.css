@@ -1,0 +1,116 @@
+/* SÜDEV tasarım dili — token + bileşen sınıfları.
+   Kaynak: UniChainAnimasyon/style.css (kanonik palet; değiştirme).
+   Fontlar her çıktıda: JetBrains Mono (başlık + gövde) + IBM Plex Sans (lead/açıklama) — yerel:
+   <link rel="stylesheet" href="fonts/fonts.css">  (assets/fonts; çevrimdışı çalışır) */
+
+:root {
+  /* zemin */
+  --paper: #f7f7f5; --grid-bg: #f1f1ef; --card: #fff;
+  /* mürekkep */
+  --ink: #16181a; --ink-2: #494d52; --ink-3: #6a6f76; --rule: #e4e6e8;
+  /* turuncu (güneş) — sun yalnız DOLGU; metinde sun-deep ya da .ink-sun */
+  --sun: #e97e2d; --sun-deep: #8f3d0c; --flame: #bf5316;
+  /* mavi (deniz) */
+  --sea: #046096; --night: #0b2d47;
+  /* sıcak açık tonlar */
+  --blush: #fdf0e6; --blush-2: #f9dcc6; --soot: #17171d;
+
+  /* türetilmiş sabitler (palete yeni renk eklemez) */
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --grid-line: rgb(22 24 26 / .07);
+  --grid-size: 40px;
+  --border: 2px solid var(--ink);
+  --r-card: 10px; --r-box: 8px; --r-chip: 6px; --r-tag: 4px;
+  --lift: 8px 8px 0 var(--ink);      /* ana panel — zorunlu */
+  --lift-sm: 3px 3px 0 var(--ink);   /* küçük öğe: ikon kutusu, blok, buton */
+  --paper-shadow: 0 2px 4px rgba(0,0,0,.12), 0 12px 28px -10px rgba(0,0,0,.35); /* yalnız 'kağıt nesnesi' (belge, diploma) illüstrasyonu */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-mono);
+  color: var(--ink);
+  background: var(--grid-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 40px milimetrik ızgara — her zaman */
+.blueprint {
+  background-color: var(--grid-bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+
+.abs { position: absolute; }
+
+/* tipografi */
+.h-display { font-weight: 800; letter-spacing: -0.04em; line-height: 1.04; }
+.h-section { font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.lead { font-family: var(--font-sans); line-height: 1.45; color: var(--ink-2); }
+.meta { font-weight: 500; color: var(--ink-3); letter-spacing: .02em; }
+.label-caps { font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+
+/* tek vurgu kelimesi: yalnız büyük başlıkta (≥32px). Kontrast 3.7–5.5 */
+.ink-sun {
+  background: linear-gradient(90deg, #d2651a, #b04a12);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ink-sea { color: var(--sea); }
+
+/* kartlar */
+.card { background: var(--card); border: var(--border); border-radius: var(--r-card); }
+.lift { box-shadow: var(--lift); }
+.lift-sm { box-shadow: var(--lift-sm); }
+
+/* ikon kutusu */
+.icon-box {
+  flex: none; display: grid; place-items: center;
+  width: 60px; height: 60px; border: var(--border); border-radius: var(--r-box);
+  background: var(--blush); box-shadow: var(--lift-sm);
+}
+.icon-box svg { width: 32px; height: 32px; stroke: var(--sun-deep); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* hap etiketi */
+.hap {
+  display: inline-flex; align-items: center; gap: 14px;
+  height: 52px; padding: 0 22px; border-radius: 999px;
+  background: var(--blush); color: var(--sun-deep);
+  font-weight: 700; font-size: 24px; letter-spacing: .08em; text-transform: uppercase;
+}
+.hap .nokta { width: 14px; height: 14px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 5px var(--blush-2); }
+
+/* durum rozeti */
+.badge {
+  display: inline-grid; place-items: center; padding: 0 16px; height: 46px;
+  border: var(--border); border-radius: var(--r-tag); background: var(--card);
+  font-weight: 700; letter-spacing: .1em;
+}
+.badge.is-sea { background: var(--sea); border-color: var(--sea); color: #fff; }
+.badge.is-sun { background: var(--sun); color: var(--ink); }
+
+/* kod/veri kutusu */
+.data-box { border: var(--border); border-radius: var(--r-chip); background: var(--grid-bg); padding: 10px 16px; }
+
+/* buton (site) */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px;
+  font: 700 18px/1 var(--font-mono); letter-spacing: .02em; color: var(--ink);
+  background: var(--sun); border: var(--border); border-radius: var(--r-box);
+  box-shadow: var(--lift-sm); cursor: pointer; text-decoration: none;
+}
+.btn.is-ghost { background: var(--card); }
+/* hover/active mikro etkileşimi yalnız sitede: sudev-site.css (slaytlarda CSS transition yok — HyperFrames seek'i bozar) */
+:focus-visible { outline: 3px solid var(--sea); outline-offset: 3px; }
+
+/* ayraç + logo şeridi */
+.logo-row { display: flex; align-items: center; gap: 28px; }
+.logo-row .sep { width: 2px; height: 70%; background: var(--ink); opacity: .18; }
+
+/* sticker */
+.sticker { position: absolute; display: block; pointer-events: none; }
+.sticker img, .sticker svg { display: block; width: 100%; height: auto; }

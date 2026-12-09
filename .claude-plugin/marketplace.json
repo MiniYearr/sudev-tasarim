@@ -1,0 +1,14 @@
+{
+  "name": "sudev",
+  "description": "SÜDEV (Selçuk Üniversitesi) tasarım dili araçları için Claude Code plugin kataloğu.",
+  "owner": {
+    "name": "ProsukARGE"
+  },
+  "plugins": [
+    {
+      "name": "sudev-tasarim",
+      "source": "./sudev-tasarim",
+      "description": "Sunum, web sitesi ve ekran görüntülerini SÜDEV tasarım diline çeviren sudevtasarim skill'i."
+    }
+  ]
+}

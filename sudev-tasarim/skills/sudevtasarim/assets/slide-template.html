@@ -1,0 +1,90 @@
+<!doctype html>
+<!--
+  SÜDEV slayt İSKELETİ. Bu bir düzen/sözleşme şablonudur, animasyon tarifi DEĞİLDİR.
+  Hareketleri her slaytın içeriğinden türet (references/motion.md). Yorumlu bölümleri sil.
+
+  Sözleşme (HyperFrames uyumlu):
+   - #root: data-composition-id (deste içinde benzersiz), data-start="0", data-duration=T,
+            data-width/height (16:9 → 1920×1080, 4:3 → 1440×1080), data-rest=R (her şey kurulu an).
+   - Zamanlı katmanlar: class="clip" + data-start="0" + data-duration=T + data-track-index (editör şeridi).
+   - Timeline SUDEV.ready içinde kurulur, SUDEV.register(tl) ile kaydedilir. Sonsuz tekrar YAZMA.
+   - Metin katmanı SABİTTİR (kaynaktan birebir). Hareket: illüstrasyon paneli, sticker'lar, veri öğeleri.
+   - t=T anındaki görüntü t=0 ile birebir aynı olmalı (reset penceresi: R … T).
+-->
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/sudev.css">
+  <script src="../assets/vendor/gsap.min.js"></script>
+  <style>
+    html, body { width: 1920px; height: 1080px; margin: 0; overflow: hidden; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+
+    /* Izgara: 96px kenar boşluğu, 40px modül. Sol metin sütunu ~900px, sağ panel ~760px. */
+    .metin { left: 96px; top: 196px; width: 900px; }
+    .metin h1 { font-size: 96px; }                       /* başlık: kare yüksekliğinin %4–9'u */
+    .metin .lead { margin-top: 26px; font-size: 32px; }  /* okunan metin ≥28px */
+
+    .panel { left: 1060px; top: 190px; width: 764px; height: 712px; padding: 30px 36px; }
+
+    .logo-alt { right: 96px; bottom: 44px; height: 84px; }
+    .logo-alt img { height: 64px; }
+  </style>
+</head>
+<body>
+  <div id="root" class="blueprint"
+       data-composition-id="s01-kapak" data-start="0" data-duration="12" data-rest="11"
+       data-width="1920" data-height="1080">
+
+    <!-- 1) METİN — sabit, kaynaktan birebir. Vurgu: başlıkta en fazla bir kelime .ink-sun -->
+    <div id="metin" class="abs metin clip" data-start="0" data-duration="12" data-track-index="0">
+      <h1 class="h-display">KAYNAK BAŞLIK <span class="ink-sun">vurgu</span></h1>
+      <p class="lead">Kaynak açıklama metni birebir.</p>
+    </div>
+
+    <!-- 2) PANEL — içeriğin hikayesini anlatan illüstrasyon/diyagram. Mikro animasyonlar burada. -->
+    <div id="panel" class="abs card lift panel clip" data-start="0" data-duration="12" data-track-index="1">
+      <!-- İçerikten türetilmiş öğeler. Panel süs ise: aria-hidden="true" data-sudev-deco.
+           Kutu dışına taşan ya da <28px süs etiketlerine (eksen, rozet) data-layout-ignore ekle (HyperFrames check). -->
+    </div>
+
+    <!-- 3) STICKER'LAR — kütüphaneden ya da aynı stilde inline SVG; dekoratif -->
+    <div id="st-1" class="sticker st-1 clip" data-start="0" data-duration="12" data-track-index="3" aria-hidden="true"
+         style="left:960px; top:720px; width:160px">
+      <img src="../assets/stickers/buyutec-t.png" alt="">
+    </div>
+
+    <!-- 4) LOGOLAR — SÜDEV + projenin kendi logosu -->
+    <div id="logolar" class="abs logo-row logo-alt clip" data-start="0" data-duration="12" data-track-index="9">
+      <!-- <img src="../assets/logolar/proje-logo.svg" alt="PROJE"> <span class="sep"></span> -->
+      <img src="../assets/logolar/sudev-logo.svg" alt="SÜDEV">
+    </div>
+  </div>
+
+  <script src="../assets/sudev-slide.js"></script>
+  <script>
+    SUDEV.ready(() => {
+      const root = document.getElementById("root");
+      const T = Number(root.dataset.duration), R = Number(root.dataset.rest);
+      const tl = gsap.timeline({ paused: true });
+
+      // Başlangıç durumu (t=0 == t=T): gsap.set(...)
+
+      // Hikaye vuruşları: içeriğin fiilinden türet, her tween'e AÇIK zaman ver.
+      // tl.fromTo(sel, {...}, {..., duration: 0.4, ease: "expo.out"}, 0.6);
+
+      // Sticker bekleme hareketi: periyot T'yi tam bölmeli (n tam sayı).
+      // tl.to(".st-1", { y: -12, rotation: "+=3", duration: T / (2 * n), ease: "sine.inOut", yoyo: true, repeat: 2 * n - 1 }, 0);
+
+      // Reset (R … T): her şeyi t=0 durumuna geri getir; çıkış girişten %40–50 kısa.
+
+      // HyperFrames lint'i kaydı statik arar: bu satır slaytta AÇIKÇA bulunmalı (id = data-composition-id).
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s01-kapak"] = tl;
+      SUDEV.register(tl);
+    });
+  </script>
+</body>
+</html>

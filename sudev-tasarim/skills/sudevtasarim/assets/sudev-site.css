@@ -1,0 +1,19 @@
+/* SÜDEV — yalnız web sitesi için etkileşim ve responsive katmanı. sudev.css'ten SONRA yükle.
+   Slayt dosyalarına EKLEME (CSS transition HyperFrames'in kare kare seek'ini bozar). */
+
+.btn { transition: transform .15s ease, box-shadow .15s ease; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+
+/* masaüstü öncelikli kırılımlar */
+@media (max-width: 1024px) {
+  .sticker { transform: scale(.7); }
+}
+@media (max-width: 640px) {
+  :root { --lift: 5px 5px 0 var(--ink); --grid-size: 32px; }
+  .sticker:not(.keep-mobile) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}

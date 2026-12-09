@@ -1,0 +1,9 @@
+{
+  "name": "sudevtasarim-scripts",
+  "private": true,
+  "type": "module",
+  "description": "SÜDEV QA ve export script'leri. Bir kez: npm install (bu klasörde). Sistem Chrome'u kullanılır, tarayıcı indirilmez.",
+  "dependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

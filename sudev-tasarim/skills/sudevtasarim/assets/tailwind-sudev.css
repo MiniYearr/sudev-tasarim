@@ -1,0 +1,38 @@
+/* SÜDEV — Tailwind v4 teması.
+   Kullanım: projenin ana CSS'inde `@import "tailwindcss";` satırının ALTINA
+   `@import "./tailwind-sudev.css";` ekle. Sonra sudev.css'i de içe aktar (bileşen sınıfları için).
+   Sınıflar: bg-sun, text-ink, border-ink, font-mono, font-sans, shadow-lift, shadow-lift-sm, rounded-card ...
+   Tailwind v3 projesi: tailwind-sudev.preset.cjs dosyasını `presets: [require('./tailwind-sudev.preset.cjs')]` ile ekle. */
+
+@theme {
+  --color-paper: #f7f7f5;
+  --color-grid-bg: #f1f1ef;
+  --color-card: #fff;
+  --color-ink: #16181a;
+  --color-ink-2: #494d52;
+  --color-ink-3: #6a6f76;
+  --color-rule: #e4e6e8;
+  --color-sun: #e97e2d;
+  --color-sun-deep: #8f3d0c;
+  --color-flame: #bf5316;
+  --color-sea: #046096;
+  --color-night: #0b2d47;
+  --color-blush: #fdf0e6;
+  --color-blush-2: #f9dcc6;
+  --color-soot: #17171d;
+
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+
+  --shadow-lift: 8px 8px 0 #16181a;
+  --shadow-lift-sm: 3px 3px 0 #16181a;
+
+  --radius-card: 10px;
+  --radius-box: 8px;
+  --radius-chip: 6px;
+  --radius-tag: 4px;
+}
+
+@layer base {
+  body { font-family: var(--font-mono); color: var(--color-ink); background: var(--color-grid-bg); }
+}

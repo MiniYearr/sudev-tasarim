@@ -1,0 +1,3 @@
+gsap.min.js ve ScrollTrigger.min.js — GSAP 3.14.2 (npm: gsap@3.14.2).
+GSAP, GreenSock "Standard No-Charge License" ile dağıtılır: https://gsap.com/standard-license
+Ücretsiz kullanım ve projeyle birlikte dağıtım serbesttir; lisans koşulları için bağlantıya bakın.
